@@ -1,0 +1,93 @@
+{
+  "passed": 12,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [],
+  "retest_needed": false,
+  "checks": [
+    {
+      "criterion": "Dashboard and navigation",
+      "name": "dashboard-navigation-seeded",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Preview URL loaded workspace shell; dashboard showed Sarah and seeded cards; all six secondary nav links opened visible page titles."
+    },
+    {
+      "criterion": "Seeded executive workspace",
+      "name": "test_tscheck_dashboard.py::test_dashboard_seeded_workspace",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "GET /api/dashboard returned 200 with today, non-empty task/event/follow-up counts, unread email count, and recent activity."
+    },
+    {
+      "criterion": "Task management",
+      "name": "task-manager-create-complete",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Created a tscheck UI task, marked its own row complete, navigated away/back, and verified it remained visible completed."
+    },
+    {
+      "criterion": "Task management",
+      "name": "test_tscheck_tasks.py::test_task_create_and_complete",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "POST /api/tasks and PATCH /api/tasks/{id} returned 200; GET /api/tasks contained the created id with completed status."
+    },
+    {
+      "criterion": "Calendar and follow-ups",
+      "name": "calendar-followup-create-complete",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Created own calendar event and follow-up; both appeared in lists and the created follow-up changed to completed."
+    },
+    {
+      "criterion": "Calendar and follow-ups",
+      "name": "test_tscheck_calendar_followups.py::test_calendar_and_followup_create_complete",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "POST /api/calendar and POST /api/follow-ups returned 200; PATCH /api/follow-ups/{id} returned 200 with completed status."
+    },
+    {
+      "criterion": "Email manager",
+      "name": "email-manager-read-summary",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Email list/detail rendered, unread item was selectable, and Summarize unread navigated to visible assistant conversation."
+    },
+    {
+      "criterion": "Email manager",
+      "name": "test_tscheck_emails.py::test_email_list_and_mark_read",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "GET /api/emails returned 200 with unread sample; PATCH /api/emails/{id} returned 200 and is_read=true."
+    },
+    {
+      "criterion": "AI assistant actions",
+      "name": "assistant-actions-and-validation",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Assistant page rendered; whitespace submission was rejected without adding a message; task request produced visible user and assistant messages."
+    },
+    {
+      "criterion": "AI assistant actions",
+      "name": "test_tscheck_assistant.py::test_assistant_actions_and_empty_validation",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "POST /api/assistant/chat returned 200 and expected execution intents for task, meeting, pending tasks, unread summary, and follow-up; blank input returned 422."
+    },
+    {
+      "criterion": "Theme and responsive behavior",
+      "name": "theme-toggle-responsive-menu",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Theme toggle changed html dark class and back; at 390px mobile menu opened sidebar/scrim and close removed scrim."
+    },
+    {
+      "criterion": "Error handling and accessibility markers",
+      "name": "shell-error-accessibility-markers",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Workspace shell and primary kebab-case testids were visible; command navigation opened assistant and empty send left conversation intact."
+    }
+  ]
+}

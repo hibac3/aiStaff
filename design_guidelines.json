@@ -1,0 +1,337 @@
+{
+  "_meta": {
+    "app_name": "Personal Staff AI",
+    "version": "1.0.0",
+    "archetype": "ARCHETYPE 4: SWISS & HIGH-CONTRAST + ARCHETYPE 1: ORGANIC & EARTHY WARM ACCENTS (Precision Executive Office)",
+    "context": "DASHBOARDS & ADMIN PANELS + AI PRODUCTIVITY WORKSPACE",
+    "theme_support": {
+      "default_theme": "light",
+      "dark_theme_supported": true,
+      "toggle_location": "Sidebar footer and top navigation header"
+    }
+  },
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": {
+    "anti_ai_slop_rules": [
+      "Avoid default Bootstrap-like generic boxes and uninspired flat gray rectangles.",
+      "Never use pure #000000 or generic unstyled slate: use warm-tinted obsidian (e.g. oklch(0.18 0.01 260) or #121316) for text and crisp high-contrast cards.",
+      "Never center-align the app container (.App { text-align: center; } is strictly forbidden).",
+      "No full-screen gradients. Keep surfaces clean, crisp, and tactile with 1px borders and layered subtle shadows.",
+      "Never use universal transition: all. Explicitly animate transform, opacity, background-color, or border-color.",
+      "Never use AI assistant emoji characters like 🤖🧠💭💡🔮🎯 for icons; use clean Lucide SVG icons with subtle badges.",
+      "Containers with borders must include internal padding (p-4, p-6, or p-8) to prevent visual collisions.",
+      "Every interactive element, button, navigation link, tab, filter, and input MUST include role-based data-testid attributes in kebab-case."
+    ],
+    "component_reuse": [
+      "Use existing shadcn/ui components from /app/frontend/src/components/ui/ (button, card, dialog, dropdown-menu, popover, select, tabs, sonner, badge, checkbox, input, textarea, calendar).",
+      "For notifications, use sonner (toast.success, toast.error, toast.info) with descriptive confirmation messages.",
+      "Use Lucide icons (Calendar, CheckCircle2, Clock, Mail, Bot, Sparkles, Send, Plus, ArrowUpRight, Filter, Search, Sun, Moon, Bell, RefreshCw, Trash2, Check, AlertCircle, BookmarkCheck, Inbox)."
+    ]
+  },
+  "typography": {
+    "font_family_primary": "Geist Variable, -apple-system, BlinkMacSystemFont, sans-serif",
+    "font_family_mono": "Geist Mono, JetBrains Mono, monospace",
+    "heading_rules": {
+      "hero_h1": "text-3xl sm:text-4xl font-semibold tracking-tight text-foreground",
+      "section_h2": "text-xl sm:text-2xl font-semibold tracking-tight text-foreground",
+      "card_h3": "text-base sm:text-lg font-medium tracking-tight text-foreground",
+      "sub_labels": "text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground",
+      "banned_fonts": ["Inter for headings", "Space Grotesk (forbidden for dashboards)"]
+    }
+  },
+  "colors": {
+    "palette_name": "Executive Slate & Luminous Sage",
+    "light": {
+      "background": "#F9FAFB",
+      "surface_card": "#FFFFFF",
+      "surface_elevated": "#F4F5F7",
+      "surface_hover": "#F0F2F5",
+      "border": "#E5E7EB",
+      "border_subtle": "#EEF0F3",
+      "text_primary": "#111827",
+      "text_secondary": "#4B5563",
+      "text_muted": "#6B7280",
+      "accent_brand": "#0F172A",
+      "accent_brand_hover": "#1E293B",
+      "accent_highlight": "#10B981",
+      "accent_highlight_subtle": "#ECFDF5",
+      "accent_amber": "#F59E0B",
+      "accent_amber_subtle": "#FFFBEB",
+      "accent_rose": "#EF4444",
+      "accent_rose_subtle": "#FEF2F2",
+      "accent_indigo": "#6366F1",
+      "accent_indigo_subtle": "#EEF2FF"
+    },
+    "dark": {
+      "background": "#0C0D0E",
+      "surface_card": "#15171A",
+      "surface_elevated": "#1C1F23",
+      "surface_hover": "#22262C",
+      "border": "rgba(255, 255, 255, 0.08)",
+      "border_subtle": "rgba(255, 255, 255, 0.05)",
+      "text_primary": "#F9FAFB",
+      "text_secondary": "#D1D5DB",
+      "text_muted": "#9CA3AF",
+      "accent_brand": "#FFFFFF",
+      "accent_brand_hover": "#F3F4F6",
+      "accent_highlight": "#34D399",
+      "accent_highlight_subtle": "rgba(52, 211, 153, 0.12)",
+      "accent_amber": "#FBBF24",
+      "accent_amber_subtle": "rgba(251, 191, 36, 0.12)",
+      "accent_rose": "#F87171",
+      "accent_rose_subtle": "rgba(248, 113, 113, 0.12)",
+      "accent_indigo": "#818CF8",
+      "accent_indigo_subtle": "rgba(129, 140, 248, 0.15)"
+    },
+    "contrast_rules": [
+      "Ensure all normal text achieves at least 4.5:1 APCA/WCAG contrast against card backgrounds.",
+      "Buttons with dark background must have crisp white bold text (hover:bg-slate-800 hover:text-white).",
+      "Do NOT use complete transparent backgrounds on dropdowns, modals, or fixed navigation bars; use backdrop-blur-xl with high-opacity fill."
+    ]
+  },
+  "layout_architecture": {
+    "sidebar": {
+      "width": "w-64",
+      "collapsed_mobile": "Off-canvas sliding drawer (Sheet) triggered by hamburger button with backdrop scrim",
+      "navigation_items": [
+        { "id": "dashboard", "label": "Dashboard", "icon": "LayoutDashboard", "path": "/" },
+        { "id": "assistant", "label": "AI Assistant", "icon": "Bot", "path": "/assistant", "badge": "Active" },
+        { "id": "emails", "label": "Email Manager", "icon": "Mail", "path": "/emails", "badge_count_field": "unread_count" },
+        { "id": "calendar", "label": "Calendar", "icon": "Calendar", "path": "/calendar" },
+        { "id": "tasks", "label": "Task Manager", "icon": "CheckSquare", "path": "/tasks" },
+        { "id": "followups", "label": "Follow-ups", "icon": "Clock", "path": "/follow-ups" },
+        { "id": "settings", "label": "Settings", "icon": "Settings", "path": "/settings" }
+      ],
+      "workspace_badge": "Executive Demo Workspace (Local)",
+      "user_profile_preview": {
+        "name": "Sarah Sterling",
+        "role": "VP of Product Strategy",
+        "avatar_url": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTV8MHwxfHNlYXJjaHwyfHxwcm9mZXNzaW9uYWwlMjBleGVjdXRpdmUlMjBwb3J0cmFpdHxlbnwwfHx8fDE3OTYzOTMzMjl8MA&ixlib=rb-4.1.0&q=85"
+      }
+    },
+    "topbar": {
+      "height": "h-16",
+      "features": [
+        "Quick Natural Language Command Bar trigger (Cmd+K / Click to query Staff AI)",
+        "Workspace Status pill ('Staff AI Online • Latency 14ms')",
+        "Quick Action button '+ New Item' dropdown (Create Task, Schedule Meeting, New Follow-up)",
+        "Dark/Light Mode toggle",
+        "Notification trigger with unread badge count"
+      ]
+    },
+    "main_content_grid": {
+      "dashboard_mode": "Tetris Bento Grid with Asymmetry",
+      "sections": [
+        {
+          "name": "Executive Briefing Hero",
+          "span": "col-span-12",
+          "features": [
+            "Personalized warm greeting with live time-based context (e.g. 'Good morning, Sarah. You have 3 priority actions and 2 upcoming meetings today.')",
+            "Interactive AI natural-language prompt bar directly embedded in hero with suggestions",
+            "3 Quick Action shortcut pills ('Schedule Meeting', 'Add Urgent Task', 'Summarize Unread')"
+          ]
+        },
+        {
+          "name": "Key Metrics Counters",
+          "span": "col-span-12 grid grid-cols-2 lg:grid-cols-4 gap-4",
+          "cards": [
+            { "label": "Today's Tasks", "key": "tasks_today", "accent": "indigo" },
+            { "label": "Upcoming Meetings", "key": "meetings_count", "accent": "highlight" },
+            { "label": "Pending Follow-ups", "key": "followups_pending", "accent": "amber" },
+            { "label": "Unread Emails", "key": "emails_unread", "accent": "rose" }
+          ]
+        },
+        {
+          "name": "Today's Tasks & Priorities",
+          "span": "col-span-12 lg:col-span-7",
+          "features": [
+            "Task list with checkbox toggles (optimistic instant update)",
+            "Priority badge (High, Medium, Normal)",
+            "Inline quick-add input field",
+            "Filter tabs (All, Due Today, Urgent, Completed)"
+          ]
+        },
+        {
+          "name": "Upcoming Appointments & Agenda",
+          "span": "col-span-12 lg:col-span-5",
+          "features": [
+            "Chronological agenda cards with meeting time, duration, and participant avatars",
+            "Location or Google Meet / Zoom pill",
+            "Quick 'Join' or 'Add to agenda' button"
+          ]
+        },
+        {
+          "name": "Pending Follow-ups",
+          "span": "col-span-12 lg:col-span-6",
+          "features": [
+            "Follow-up target person, contact details, reason, and overdue indicator",
+            "Action buttons: 'Mark Done' or 'Reschedule' / 'Snooze'"
+          ]
+        },
+        {
+          "name": "Recent AI & Staff Activities",
+          "span": "col-span-12 lg:col-span-6",
+          "features": [
+            "Chronological audit log of autonomous and user-requested actions",
+            "Visual icons showing whether item was created by AI Assistant or manual entry",
+            "Relative timestamps ('10m ago', '1h ago')"
+          ]
+        }
+      ]
+    }
+  },
+  "modules_breakdown": {
+    "ai_assistant_page": {
+      "path": "/assistant",
+      "description": "Conversational Executive Interface capable of understanding and executing real backend actions across the system.",
+      "required_capabilities": [
+        "1. Create Task: 'Create a task to complete my assignment tomorrow' -> creates persistent task with due date",
+        "2. Schedule Meeting: 'Schedule a meeting for Friday at 10 AM' -> creates persistent calendar appointment",
+        "3. Show Pending Tasks: 'Show my pending tasks' -> analyzes database and provides interactive task list with direct completion buttons",
+        "4. Summarize Unread Emails: 'Summarize my unread emails' -> pulls sample emails, extracts key action items and urgency levels"
+      ],
+      "ui_components": [
+        "Interactive chat history with rich execution cards (Action Executed: Created Calendar Event with 1-click View/Edit)",
+        "Prompt suggestion chips: 'Summarize unread emails', 'Schedule meeting tomorrow at 3 PM', 'Create high priority task to review Q3 budget', 'Show my pending tasks'",
+        "Live typing indicator and instant optimistic response"
+      ]
+    },
+    "email_manager_page": {
+      "path": "/emails",
+      "description": "Pre-seeded executive inbox with professional business messages, thread viewer, and AI one-click summary & reply draft actions.",
+      "features": [
+        "Two-panel split view (List + Full Reading Pane)",
+        "Filters: All, Unread, Starred, Executive/Urgent",
+        "One-click 'AI Summarize Thread' button in header",
+        "One-click 'Draft Reply with Staff AI' with prompt templates",
+        "Action to convert email to task or follow-up with prefilled details"
+      ]
+    },
+    "calendar_page": {
+      "path": "/calendar",
+      "description": "Internal executive calendar with Month, Week, and Day views plus upcoming appointment list.",
+      "features": [
+        "Monthly interactive calendar grid with dot markers on event dates",
+        "Daily agenda timeline view with hour intervals",
+        "Quick appointment booking dialog with title, date, start time, end time, attendees, notes",
+        "One-click delete or edit event"
+      ]
+    },
+    "task_manager_page": {
+      "path": "/tasks",
+      "description": "Comprehensive task tracker with Kanban/List toggles, priority filters, and due date pickers.",
+      "features": [
+        "Status columns: To Do, In Progress, Completed",
+        "Priority flags: High, Medium, Low",
+        "Category tags: Strategy, Operations, Personal, Admin",
+        "Task creation modal and inline quick-add",
+        "Batch complete / Delete actions"
+      ]
+    },
+    "followups_page": {
+      "path": "/follow-ups",
+      "description": "Dedicated executive relationship & pending response tracker.",
+      "features": [
+        "Tracks who owes what to whom (e.g. 'Waiting for David on contract signoff', 'Follow up with Elena regarding slide deck')",
+        "Days pending counter with color badge (Green = on track, Amber = 2+ days, Red = Overdue)",
+        "One-click 'Mark Completed' or 'Draft Reminder Email'"
+      ]
+    },
+    "settings_page": {
+      "path": "/settings",
+      "description": "Personal Staff AI configuration and preference hub.",
+      "features": [
+        "Assistant persona & autonomy level (High Executive, Balanced, Strict Confirmation)",
+        "Theme switcher (Light / Dark / System)",
+        "Sample Data Reset / Seed action button (allows reloading realistic executive data anytime)",
+        "Notification preferences toggle switches"
+      ]
+    }
+  },
+  "image_urls": [
+    {
+      "category": "executive_user_profile",
+      "url": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTV8MHwxfHNlYXJjaHwyfHxwcm9mZXNzaW9uYWwlMjBleGVjdXRpdmUlMjBwb3J0cmFpdHxlbnwwfHx8fDE3OTYzOTMzMjl8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Primary user profile avatar for Sarah Sterling, VP Product Strategy"
+    },
+    {
+      "category": "team_avatar_colleague_1",
+      "url": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTV8MHwxfHNlYXJjaHw0fHxwcm9mZXNzaW9uYWwlMjBleGVjdXRpdmUlMjBwb3J0cmFpdHxlbnwwfHx8fDE3OTYzOTMzMjl8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Meeting attendee avatar: Marcus Vance, Chief Financial Officer"
+    },
+    {
+      "category": "team_avatar_colleague_2",
+      "url": "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTV8MHwxfHNlYXJjaHwzfHxwcm9mZXNzaW9uYWwlMjBleGVjdXRpdmUlMjBwb3J0cmFpdHxlbnwwfHx8fDE3OTYzOTMzMjl8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Meeting attendee avatar: Dr. Evelyn Reed, Head of Operations"
+    },
+    {
+      "category": "team_avatar_colleague_3",
+      "url": "https://images.unsplash.com/photo-1560250097-0b93528c311a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTV8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBleGVjdXRpdmUlMjBwb3J0cmFpdHxlbnwwfHx8fDE3OTYzOTMzMjl8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Meeting attendee avatar: David Kim, Lead Architect"
+    }
+  ],
+  "testing_attributes": {
+    "sidebar": {
+      "nav_dashboard": "sidebar-nav-dashboard",
+      "nav_assistant": "sidebar-nav-assistant",
+      "nav_emails": "sidebar-nav-emails",
+      "nav_calendar": "sidebar-nav-calendar",
+      "nav_tasks": "sidebar-nav-tasks",
+      "nav_followups": "sidebar-nav-followups",
+      "nav_settings": "sidebar-nav-settings",
+      "theme_toggle": "sidebar-theme-toggle"
+    },
+    "dashboard": {
+      "welcome_banner": "dashboard-welcome-banner",
+      "ai_input": "dashboard-ai-input",
+      "ai_submit_btn": "dashboard-ai-submit-button",
+      "quick_action_task": "dashboard-quick-action-task",
+      "quick_action_event": "dashboard-quick-action-event",
+      "quick_action_summary": "dashboard-quick-action-summary",
+      "stat_tasks_today": "dashboard-stat-tasks-today",
+      "stat_upcoming_events": "dashboard-stat-upcoming-events",
+      "stat_pending_followups": "dashboard-stat-pending-followups",
+      "stat_unread_emails": "dashboard-stat-unread-emails",
+      "tasks_card": "dashboard-tasks-card",
+      "appointments_card": "dashboard-appointments-card",
+      "followups_card": "dashboard-followups-card",
+      "activities_card": "dashboard-activities-card"
+    },
+    "ai_assistant": {
+      "chat_container": "assistant-chat-container",
+      "chat_input": "assistant-chat-input",
+      "send_button": "assistant-send-button",
+      "suggestion_chip": "assistant-suggestion-chip"
+    },
+    "email_manager": {
+      "email_list": "email-manager-list",
+      "email_item": "email-manager-item",
+      "email_detail_pane": "email-manager-detail-pane",
+      "summarize_button": "email-summarize-button"
+    },
+    "calendar": {
+      "calendar_grid": "calendar-view-grid",
+      "new_event_button": "calendar-new-event-button",
+      "event_item": "calendar-event-item"
+    },
+    "task_manager": {
+      "task_list": "task-manager-list",
+      "task_input": "task-manager-new-input",
+      "task_add_button": "task-manager-add-button",
+      "task_checkbox": "task-item-checkbox"
+    },
+    "follow_ups": {
+      "followup_list": "followup-manager-list",
+      "followup_add_button": "followup-add-button",
+      "followup_complete_button": "followup-complete-button"
+    }
+  },
+  "instructions_to_main_agent": [
+    "1. Setup full backend FastAPI endpoints in /app/backend/server.py with MongoDB persistent collections: tasks, calendar_events, follow_ups, emails, assistant_logs, activities.",
+    "2. On backend startup, auto-seed rich professional data if collections are empty (e.g. 5 executive tasks, 4 calendar meetings, 4 pending follow-ups, 5 realistic corporate emails with bodies).",
+    "3. Implement an intelligent NLP intent engine in /api/assistant/chat endpoint that handles: Task creation ('Create a task to...'), Calendar scheduling ('Schedule a meeting for Friday at 10 AM'), Pending tasks retrieval & display ('Show my pending tasks'), and Email summarization ('Summarize my unread emails'). Execute the action into the DB and return structured execution details with friendly assistant explanation.",
+    "4. Ensure full CRUD operations for Tasks, Events, Follow-ups, and Emails with immediate optimistic UI updates.",
+    "5. Use Sonner toast alerts for instant feedback on actions (e.g., 'Task created by Personal Staff AI', 'Meeting booked on Friday 10:00 AM').",
+    "6. Build a polished, responsive layout with Sidebar navigation, Topbar quick actions, Light/Dark theme switching using next-themes or document class toggle.",
+    "7. Strictly include all data-testid attributes defined in this document for Playwright automated verification."
+  ]
+}
