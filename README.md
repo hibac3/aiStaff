@@ -44,33 +44,18 @@ The main objective is to reduce manual administrative work and improve productiv
 ### Database
 - MongoDB Atlas
 
-## 4. AI Tools, Models and Implementation
+## AI Tools Used During Development
 
-### AI Implementation
+The following AI tools supported the development of Personal Staff AI:
 
-The current prototype uses a rule-based natural-language processing approach.
+- **ChatGPT (OpenAI):** Used for development assistance, debugging, code explanations, problem-solving, and implementation guidance.
+- **Emergent:** Used to assist with application development and frontend/UI generation.
 
-The assistant identifies user requests using keyword-based intent detection and maps them to predefined application actions.
+## AI Implementation in the Application
 
-Supported actions include:
-- Creating tasks
-- Scheduling events
-- Creating follow-ups
-- Listing pending tasks
-- Summarizing unread emails
+The current application uses rule-based natural-language processing and keyword-based intent detection to identify user requests and trigger predefined actions.
 
-### AI Models
-
-No external generative AI model or trained machine-learning model is currently integrated into this prototype.
-
-The assistant uses predefined rules and application logic to process requests.
-
-### AI Tools
-
-The project is structured to support future integration with generative AI services and more advanced language models.
-
-**Important:** The current implementation should be described as a rule-based AI assistant rather than an LLM-powered assistant.
-
+No external generative AI model is currently integrated into the running application.
 ## 5. Project Structure
 
 ```text
