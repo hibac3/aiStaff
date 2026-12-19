@@ -153,17 +153,6 @@ Start the backend server:
 python -m uvicorn server:app --reload
 ```
 
-Backend URL:
-
-```text
-http://127.0.0.1:8000
-```
-
-API documentation:
-
-```text
-http://127.0.0.1:8000/docs
-```
 
 ### Step 4: Set Up the Frontend
 
